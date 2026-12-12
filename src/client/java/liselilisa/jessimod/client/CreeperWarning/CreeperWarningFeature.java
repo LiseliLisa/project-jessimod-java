@@ -4,6 +4,7 @@ package liselilisa.jessimod.client.CreeperWarning;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.phys.Vec3;
 
@@ -127,7 +128,7 @@ public final class CreeperWarningFeature {
 
         client.getSoundManager().play(
                 SimpleSoundInstance.forUI(
-                        CreeperWaringSounds.CREEPER_WARNING,
+                        BuiltInRegistries.SOUND_EVENT.wrapAsHolder(CreeperWaringSounds.CREEPER_WARNING),
                         1.0F,   // Pitch
                         volume  // Volume (0.0 - 1.0)
                 )
